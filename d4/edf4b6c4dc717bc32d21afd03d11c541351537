@@ -1,0 +1,32 @@
+.gitignore
+  h_f0766e80fd3864 3
+README.md
+  h_f0766e80fd3864 24,113,117-124,129
+bun.lock
+  h_f0766e80fd3864 15,19,21,44-81,128-143,146-197,202-205,212-217,220-229,232-233,237-242
+package.json
+  h_f0766e80fd3864 7,48-50,53,68,72-74
+playground/App.tsx
+  h_f0766e80fd3864 1-161
+playground/index.html
+  h_f0766e80fd3864 1-12
+playground/main.tsx
+  h_f0766e80fd3864 1-10
+playground/styles.css
+  h_f0766e80fd3864 1-252
+tsdown.config.ts
+  h_f0766e80fd3864 1-11
+vite.config.ts
+  h_f0766e80fd3864 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "d4edf4b6c4dc717bc32d21afd03d11c541351537",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
