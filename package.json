@@ -1,0 +1,71 @@
+{
+  "name": "base-cmdk",
+  "version": "0.1.0",
+  "description": "Fast, unstyled React 19 command menu built on Base UI — SSR & hydration safe, source-order preserving, zero Radix.",
+  "license": "MIT",
+  "author": "Zack <heyloyep@gmail.com> (https://github.com/loyep)",
+  "homepage": "https://github.com/loyep/base-cmdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loyep/base-cmdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loyep/base-cmdk/issues"
+  },
+  "keywords": [
+    "cmdk",
+    "base-cmdk",
+    "command-menu",
+    "command-palette",
+    "base-ui",
+    "react",
+    "react-19",
+    "unstyled",
+    "headless",
+    "fuzzy-search",
+    "combobox",
+    "dialog",
+    "shadcn"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun run build && bun tests/package.mjs",
+    "check": "bun run typecheck && bun run build && bun run test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@base-ui/utils": "^0.5.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
