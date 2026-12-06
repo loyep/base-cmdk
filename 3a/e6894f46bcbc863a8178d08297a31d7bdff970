@@ -1,0 +1,48 @@
+.github/workflows/ci.yml
+  h_f0766e80fd3864 1-29
+.github/workflows/publish.yml
+  h_f0766e80fd3864 1-34
+.gitignore
+  h_f0766e80fd3864 1-4
+LICENSE
+  h_f0766e80fd3864 1-11
+README.md
+  h_f0766e80fd3864 1-131
+bun.lock
+  h_f0766e80fd3864 1-107
+package.json
+  h_f0766e80fd3864 1-71
+src/collection.ts
+  h_f0766e80fd3864 1-102
+src/command-score.ts
+  h_f0766e80fd3864 1-173
+src/context.ts
+  h_f0766e80fd3864 1-56
+src/index.ts
+  h_f0766e80fd3864 1-49
+src/order.ts
+  h_f0766e80fd3864 1-65
+src/parts.tsx
+  h_f0766e80fd3864 1-449
+src/root.tsx
+  h_f0766e80fd3864 1-437
+src/types.ts
+  h_f0766e80fd3864 1-171
+tests/consumer.tsx
+  h_f0766e80fd3864 1-193
+tests/package.mjs
+  h_f0766e80fd3864 1-360
+tsconfig.json
+  h_f0766e80fd3864 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3ae6894f46bcbc863a8178d08297a31d7bdff970",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
