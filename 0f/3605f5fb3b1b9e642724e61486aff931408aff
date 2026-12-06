@@ -1,0 +1,20 @@
+.github/workflows/publish.yml
+  h_f0766e80fd3864 4-6,12,19,28-37,44-45,48-49,51-55
+README.md
+  h_f0766e80fd3864 131-138
+package.json
+  h_f0766e80fd3864 54
+scripts/release.mjs
+  h_f0766e80fd3864 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "0f3605f5fb3b1b9e642724e61486aff931408aff",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
