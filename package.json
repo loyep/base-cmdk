@@ -4,7 +4,7 @@
   "description": "Fast, unstyled React 19 command menu built on Base UI — SSR & hydration safe, source-order preserving, zero Radix.",
   "license": "MIT",
   "author": "Zack <heyloyep@gmail.com> (https://github.com/loyep)",
-  "homepage": "https://github.com/loyep/base-cmdk#readme",
+  "homepage": "https://www.npmjs.com/package/base-cmdk",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/loyep/base-cmdk.git"
@@ -45,10 +45,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "dev": "vite",
+    "build": "tsdown",
+    "build:playground": "vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun run build && bun tests/package.mjs",
-    "check": "bun run typecheck && bun run build && bun run test",
+    "check": "bun run typecheck && bun run build && bun run build:playground && bun run test",
     "prepack": "npm run build"
   },
   "dependencies": {
@@ -63,9 +65,12 @@
     "@types/node": "^22.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "playwright": "1.65.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "typescript": "7.0.2"
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
   }
 }

@@ -5,8 +5,6 @@ Fast, composable, unstyled command menu for **React 19** built on **Base UI** â€
 [![npm version](https://img.shields.io/npm/v/base-cmdk)](https://www.npmjs.com/package/base-cmdk)
 [![license](https://img.shields.io/npm/l/base-cmdk)](./LICENSE)
 
-**[Live interactive demo â†’](https://ui.kipivo.com/components/command-menu)**
-
 ---
 
 ## Why `base-cmdk`?
@@ -23,7 +21,7 @@ Fast, composable, unstyled command menu for **React 19** built on **Base UI** â€
 | Works with arbitrary custom wrappers around `Command.Item` | Fragile | Fragile | **Yes** |
 | Respects nested hidden groups, `[hidden]`, and `[inert]` ancestors | Partial | Partial | **Yes** |
 | Dynamic `keywords`, item renames, dynamic `filter`, and dynamic `disabled` | Partial | Partial | **Yes** |
-| Native ESM + TypeScript (`NodeNext`) declarations | CJS/ESM | ESM | **Pure ESM + strict `.d.ts`** |
+| Native ESM + TypeScript (`NodeNext`) declarations | CJS/ESM | ESM | **Pure ESM (Rolldown / `tsdown`) + `.d.ts`** |
 
 ---
 
@@ -112,15 +110,23 @@ export function CommandPalette() {
 
 ---
 
-## Development & Verification
+## Development & Preview
 
 ```bash
 bun install
+bun run dev
+```
+
+Open `http://127.0.0.1:5173` to launch the local Vite playground with both inline and `âŒ˜K` dialog examples.
+
+To build with `tsdown` (Rolldown) and run the full verification suite:
+
+```bash
 bunx playwright install chromium
 bun run check
 ```
 
-`bun run check` type-checks, builds `dist/`, packs the npm tarball, installs it into an isolated consumer directory, and runs Node ESM, TypeScript `NodeNext`, SSR, React 19 `StrictMode` hydration, and 24 Playwright interaction scenarios.
+`bun run check` type-checks, builds `dist/` with `tsdown`, builds the Vite playground, packs the npm tarball, installs it into an isolated consumer directory, and runs Node ESM, TypeScript `NodeNext`, SSR, React 19 `StrictMode` hydration, and 24 Playwright interaction scenarios.
 
 ---
 
