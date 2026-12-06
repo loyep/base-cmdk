@@ -1,6 +1,6 @@
 {
   "name": "base-cmdk",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "description": "Fast, unstyled React 19 command menu built on Base UI — SSR & hydration safe, source-order preserving, zero Radix.",
   "license": "MIT",
   "author": "Zack <heyloyep@gmail.com> (https://github.com/loyep)",
