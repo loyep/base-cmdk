@@ -3,6 +3,8 @@
 Fast, composable, unstyled command menu for **React 19** built on **Base UI** — drop-in `cmdk` ergonomics with rock-solid SSR/hydration, source-order preservation, and zero Radix dependencies.
 
 [![npm version](https://img.shields.io/npm/v/base-cmdk)](https://www.npmjs.com/package/base-cmdk)
+[![npm downloads](https://img.shields.io/npm/dm/base-cmdk)](https://www.npmjs.com/package/base-cmdk)
+[![CI](https://github.com/loyep/base-cmdk/actions/workflows/ci.yml/badge.svg)](https://github.com/loyep/base-cmdk/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/base-cmdk)](./LICENSE)
 
 ---
@@ -21,7 +23,7 @@ Fast, composable, unstyled command menu for **React 19** built on **Base UI** �
 | Works with arbitrary custom wrappers around `Command.Item` | Fragile | Fragile | **Yes** |
 | Respects nested hidden groups, `[hidden]`, and `[inert]` ancestors | Partial | Partial | **Yes** |
 | Dynamic `keywords`, item renames, dynamic `filter`, and dynamic `disabled` | Partial | Partial | **Yes** |
-| Native ESM + TypeScript (`NodeNext`) declarations | CJS/ESM | ESM | **Pure ESM (Rolldown / `tsdown`) + `.d.ts`** |
+| Bundle format | CJS/ESM | ESM | **Pure ESM (Rolldown / `tsdown`) + `.d.ts`** |
 
 ---
 
@@ -88,25 +90,86 @@ export function CommandPalette() {
 
 ---
 
-## API Highlights
+## Migrating from `cmdk` or `cmdk-base`
 
-- **Selection & Query Control**: Use `value` / `defaultValue` / `onValueChange` on `Command` to control active item selection, and `value` / `defaultValue` / `onValueChange` on `Command.Input` for the search query.
-- **SSR Prefilled Search**: Use `Command.Input defaultValue` for an uncontrolled initial query. If a custom wrapper component renders `Command.Input` internally, pass the same initial query as `defaultSearch` on `Command` so sibling items filter during SSR.
-- **Custom Filtering & Ordering**: Automatic fuzzy ranking scores matches by `value` and `keywords`, and restores authored DOM order when the query is cleared. Pass a custom `filter` function or set `shouldFilter={false}` for server/application-owned filtering.
-- **State Subscriptions**: Use `useCommandState((state) => state.filtered.count)` (or object selectors) to subscribe to search state and visible item counts.
-- **Keyboard & Accessibility**: Full arrow/Home/End/Vim (`Ctrl+N`/`Ctrl+P`/`Ctrl+J`/`Ctrl+K`) navigation, optional `tabToGroup` for single-input dialogs, and strict `aria-controls` / `aria-activedescendant` management.
-- **Force Mount**: Pass `forceMount` on `Command.Item` or `Command.Group` to keep pinned actions mounted regardless of query score.
+`base-cmdk` is a drop-in replacement for the standard `Command.*` API and `[cmdk-*]` CSS selectors:
+
+```diff
+- import { Command, useCommandState } from "cmdk";
++ import { Command, useCommandState } from "base-cmdk";
+```
+
+Key notes when migrating from `cmdk`:
+- `Command.Dialog` uses Base UI's `Dialog.Root` props (`open`, `defaultOpen`, `onOpenChange`, `modal`, etc.) instead of Radix Dialog props, plus `overlayClassName`, `contentClassName`, and `container` for portal scoping.
+- If a custom wrapper component renders `Command.Input` internally with an initial value, pass `defaultSearch` on `Command` so sibling items filter during SSR.
+
+---
+
+## API Reference
+
+All primitives are exported both on `Command.*` and as named exports (`CommandRoot`, `CommandDialog`, `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandEmpty`, `CommandLoading`), alongside `useCommandState` and `defaultFilter`.
+
+### `Command` (`CommandRoot`)
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Accessible name for the menu (visually hidden). |
+| `value` | `string` | — | Controlled active item value. |
+| `defaultValue` | `string` | — | Uncontrolled initial active item value. |
+| `onValueChange` | `(value: string) => void` | — | Called when the active item changes. |
+| `defaultSearch` | `string` | — | Initial query for SSR when `Command.Input` is rendered inside a wrapper component. |
+| `shouldFilter` | `boolean` | `true` | Set `false` for application/server-owned filtering and ordering. |
+| `filter` | `(value: string, search: string, keywords?: string[]) => number` | `defaultFilter` | Custom scoring function returning `0` (hidden) to `1` (best match). |
+| `loop` | `boolean` | `false` | Wrap arrow-key navigation from end to start and vice versa. |
+| `tabToGroup` | `boolean` | `false` | Cycle between groups with `Tab` / `Shift+Tab` in single-input palettes. |
+| `disablePointerSelection` | `boolean` | `false` | Disable changing active selection on pointer move. |
+| `vimBindings` | `boolean` | `true` | Enable `Ctrl+N`/`J` (next) and `Ctrl+P`/`K` (previous). |
+
+### `Command.Dialog`
+
+Accepts all `Command` props and `@base-ui/react/dialog` `Dialog.Root` props (except `children`), plus:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `overlayClassName` | `string` | Class name applied to `[cmdk-overlay]`. |
+| `contentClassName` | `string` | Class name applied to `[cmdk-dialog]`. |
+| `container` | `HTMLElement \| null` | Custom portal mount container (useful for scoped themes). |
+
+### Subcomponents
+
+- **`Command.Input`**: Accepts standard `<input>` props (except `type`/`onChange`) plus controlled `value` and `onValueChange?: (search: string) => void`.
+- **`Command.List`**: Accepts `label?: string` for accessible listbox labeling. Exposes `--cmdk-list-height` CSS variable.
+- **`Command.Group`**: `heading?: ReactNode`, `value?: string` (required if `heading` is omitted), `forceMount?: boolean`.
+- **`Command.Item`**: `value?: string` (inferred from text content when omitted), `keywords?: string[]`, `disabled?: boolean`, `forceMount?: boolean`, `onSelect?: (value: string) => void`.
+- **`Command.Separator`**: `alwaysRender?: boolean` (keep rendered during active filtering).
+- **`Command.Empty`**: Rendered when `filtered.count === 0` after client registration.
+- **`Command.Loading`**: `progress?: number`, `label?: string` (renders `role="progressbar"`).
+
+### `useCommandState(selector)`
+
+Subscribe to reactive command state inside `<Command>`:
+
+```tsx
+import { useCommandState } from "base-cmdk";
+
+function ResultCount() {
+  const count = useCommandState((state) => state.filtered.count);
+  return <span>{count} results</span>;
+}
+```
+
+`CommandState` fields: `search`, `value`, `selectedItemId`, `ready`, and `filtered` (`ranked`, `count`, `items`, `groups`).
 
 ### Styling Selectors
 
-`base-cmdk` is completely unstyled and exposes semantic attributes:
+`base-cmdk` is completely unstyled and exposes semantic data/custom attributes:
 
 - `[cmdk-root]`, `[cmdk-input]`, `[cmdk-list]`, `[cmdk-list-sizer]`
 - `[cmdk-group]`, `[cmdk-group-heading]`, `[cmdk-group-items]`
 - `[cmdk-item]` (with `data-selected="true"` / `data-disabled="true"` / `aria-selected`)
 - `[cmdk-separator]`, `[cmdk-empty]`, `[cmdk-loading]`
 - `[cmdk-overlay]`, `[cmdk-dialog]`
-- CSS variable `--cmdk-list-height` on `[cmdk-list]` for smooth height animations
+- CSS variable `--cmdk-list-height` on `[cmdk-list]` for smooth height transitions
 
 ---
 
