@@ -51,6 +51,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun run build && bun tests/package.mjs",
     "check": "bun run typecheck && bun run build && bun run build:playground && bun run test",
+    "release": "node scripts/release.mjs",
     "prepack": "npm run build"
   },
   "dependencies": {

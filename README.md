@@ -128,6 +128,14 @@ bun run check
 
 `bun run check` type-checks, builds `dist/` with `tsdown`, builds the Vite playground, packs the npm tarball, installs it into an isolated consumer directory, and runs Node ESM, TypeScript `NodeNext`, SSR, React 19 `StrictMode` hydration, and 24 Playwright interaction scenarios.
 
+### Releasing
+
+```bash
+bun run release patch   # or minor / major / x.y.z
+```
+
+This runs `bun run check`, bumps `package.json`, commits and pushes the `vX.Y.Z` tag, and triggers GitHub Actions (`publish.yml`) to publish via npm Trusted Publishing (OIDC) with provenance and create the GitHub Release.
+
 ---
 
 ## Credits & License
